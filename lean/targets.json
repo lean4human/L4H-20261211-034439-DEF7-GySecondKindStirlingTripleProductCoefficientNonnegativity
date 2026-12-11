@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-034439-DEF7-GySecondKindStirlingTripleProductCoefficientNonnegativity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every triple of integers $1\\le j\\le p\\le n$, define\n\n$$\n\\begin{aligned}\nS_2^{n,p,j}(q)\n={}&S_q(p,j)S_q(n,p)S_q(n+1,j+1)\\\\\n&-S_q(p+1,j+1)S_q(n+1,p+1)S_q(n,j).\n\\end{aligned}\n$$\n\nProve that $S_2^{n,p,j}(q)\\in\\mathbb N[q]$. That is, for every nonnegative integer $r$, its coefficient of $q^r$ is a nonnegative integer.",
+          "title": "Gy’s Conjecture 5.2 on nonnegative coefficients of a second-kind q-Stirling triple-product difference",
+          "value": "The conjecture asks for a coefficientwise comparison of two products of three type A second-kind Stirling polynomials at shifted indices."
+        },
+        "zh": {
+          "statement": "对每组满足 $1\\le j\\le p\\le n$ 的整数，定义\n\n$$\n\\begin{aligned}\nS_2^{n,p,j}(q)\n={}&S_q(p,j)S_q(n,p)S_q(n+1,j+1)\\\\\n&-S_q(p+1,j+1)S_q(n+1,p+1)S_q(n,j).\n\\end{aligned}\n$$\n\n证明 $S_2^{n,p,j}(q)\\in\\mathbb N[q]$，即对每个非负整数 $r$，该差式中 $q^r$ 的系数都是非负整数。",
+          "title": "Gy 猜想 5.2 中第二类 q-斯特林数三重积差的系数非负性",
+          "value": "猜想比较两组三个 A 型第二类斯特林多项式的乘积，要求移位指标对应的乘积差逐项系数非负。"
+        }
+      },
+      "source": {
+        "authors": [
+          "René Gy"
+        ],
+        "locator": "Section 5, page 15, first displayed assertion of Conjecture 5.2 in On Certain Products of Three Stirling Numbers.",
+        "path": "README.md",
+        "prior_credit": "René Gy formulated the conjecture in INTEGERS, volume 26, article A108, published in 2026.",
+        "revision": "2cd2f0a2f627c0b6797673ff130dbce2bb238fa5",
+        "sha256": "619ca72cbe284f031477c043a6aa561aa8b9e81a7d473f45f15102300b5ab02a"
+      },
+      "state": "preparing",
+      "target_digest": "7748f96b2c51b90829aa345b171f6c49e13590caebe78053a69f93bbc1c8d17a"
+    }
+  }
 }
