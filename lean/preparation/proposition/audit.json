@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The comparisons are weak, so the domain includes coincident indices and the least triple with all indices equal to one.",
+      "clause": "index-range",
+      "conclusion": "For each of those triples the body requires nonnegative coefficients from its signed triple-product difference.",
+      "definitions": "The letters n, p, and j denote the largest, middle, and smallest indices, respectively, with ties allowed.",
+      "dependencies": "The natural-number order and the positive lower bound identify the Lean domain with the integer triples of the paper.",
+      "hypotheses": "The three Lean guards impose the lower bound of one for j, the comparison of j with p, and the comparison of p with n.",
+      "nonvacuity": "The triple with n equal to three, p equal to two, and j equal to one satisfies both comparisons between indices strictly.",
+      "quantifiers": "The source universally quantifies over integer triples. Guarded universal quantification in Lean ranges over exactly their natural-number representatives.",
+      "scope_and_credit": "The order bounds occur in the opening sentence of René Gy’s Conjecture 5.2 and are retained for the first assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At equal first and second indices the degree is zero and the evaluated complete homogeneous polynomial is one.",
+      "clause": "homogeneous-definition",
+      "conclusion": "Mathlib’s complete homogeneous polynomial is the weakly increasing tuple sum after substitution of the prefix entries.",
+      "definitions": "Each weakly increasing tuple of the specified length contributes the product of its indexed variables. The empty tuple contributes one.",
+      "dependencies": "The finite variable type indexes the prefix, and its multisets of the prescribed cardinality correspond to weakly increasing tuples.",
+      "hypotheses": "Each prefix has positive length. The Stirling pair bounds ensure that natural subtraction gives the specified degree.",
+      "nonvacuity": "For the Stirling pair three and two, the degree-one homogeneous polynomial sums the first two input values.",
+      "quantifiers": "The homogeneous degree is a nonnegative integer, specialized to the first index minus the second on each Stirling call.",
+      "scope_and_credit": "Gy recalls the homogeneous definition and degree-zero convention on page 5. Equation (3.3) on page 6 confirms the number of factors in a degree term.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first input consists of the constant term one. Equal Stirling indices give homogeneous degree zero.",
+      "clause": "stirling-definition",
+      "conclusion": "The evaluation gives the type A second-kind Stirling polynomial of the source in the polynomial ring over the integers.",
+      "definitions": "The finite sum runs from exponent zero to one less than its index. Adding one to the finite variable number gives the one-based input index.",
+      "dependencies": "Finite ranges, powers of the polynomial indeterminate, multivariate evaluation, and the homogeneous constructor implement the definitions.",
+      "hypotheses": "The guards imply that the second index is positive and at most the first in all six Stirling calls, including the shifted calls.",
+      "nonvacuity": "The length-two prefix contains one and one plus the indeterminate. Its degree-one evaluation is a nonconstant polynomial.",
+      "quantifiers": "For each admissible Stirling pair the evaluation uses the full prefix through the second index. Each of those input indices is positive.",
+      "scope_and_credit": "The paragraph before Conjecture 5.2 specifies the input sums and identifies their complete homogeneous evaluation as the second-kind polynomial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If j equals p or p equals n, the two products have the same factors up to permutation and their difference is zero.",
+      "clause": "signed-product-difference",
+      "conclusion": "The first product is the minuend and the second is the subtrahend, with the six factors in the order of the source display.",
+      "definitions": "The first product uses pairs p and j, n and p, and n plus one and j plus one. The second uses p plus one and j plus one, n plus one and p plus one, and n and j.",
+      "dependencies": "Multiplication and subtraction in the integer polynomial ring give the difference directly, without division or specialization.",
+      "hypotheses": "The original order bounds establish the three unshifted pairs and remain valid when both indices in a pair are increased by one.",
+      "nonvacuity": "At n equal to three, p equal to two, and j equal to one, the difference has positive linear and quadratic coefficients.",
+      "quantifiers": "Both products are formed for each admissible input triple. Subtraction precedes the selection of a coefficient.",
+      "scope_and_credit": "The six entries and the sign are from Gy’s second-kind display. A separate display on page 15 uses first-kind polynomials.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero coefficients satisfy the weak inequality, including every coefficient beyond the degree and every coefficient on the equal-product boundaries.",
+      "clause": "coefficient-nonnegativity",
+      "conclusion": "Being a polynomial with natural coefficients is equivalent to every integer coefficient of this difference being at least zero.",
+      "definitions": "The coefficient operation selects the coefficient of the chosen monomial from the signed difference in the integer polynomial ring.",
+      "dependencies": "The coefficient map, integer order, and finite support of a polynomial identify this condition with the natural-coefficient condition.",
+      "hypotheses": "The triple guards suffice for all six factors. The exponent has its natural-number type as its only constraint, and the variable stays formal.",
+      "nonvacuity": "At the triple three, two, one, the coefficient at exponent one is two, so the condition applies to a nonzero polynomial.",
+      "quantifiers": "For each triple satisfying the guards Lean quantifies over every natural exponent, including the constant term and exponents above the degree.",
+      "scope_and_credit": "The comparison is Gy’s coefficientwise assertion on page 15. His page 16 question compares adjacent coefficients for general inputs.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b8504b8a0845152e637917e3c8eadd323beeef4630fdbf37e5cce8bc66bb094a",
+  "repository": "lean4human/L4H-20261211-034439-DEF7-GySecondKindStirlingTripleProductCoefficientNonnegativity",
+  "reviewer_operation": "site-review-NjZ0an6e9ev-Hvt8vKzpDy8GcnOAYJwLOzIZc-zsfFM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The target reproduces the full first display of René Gy’s Conjecture 5.2 on page 15 and the immediately preceding type A specialization. It covers every admissible triple, all six factors in the signed difference, and every coefficient exponent. The degree-zero convention on page 5 and the generating function on page 6 confirm the homogeneous definition. Gy’s second display concerns first-kind polynomials, and the later log-concavity questions impose a different coefficient condition.",
+  "source_digest": "619ca72cbe284f031477c043a6aa561aa8b9e81a7d473f45f15102300b5ab02a",
+  "target_id": "proposition"
+}

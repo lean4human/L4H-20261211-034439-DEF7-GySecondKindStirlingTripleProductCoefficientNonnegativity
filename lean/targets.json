@@ -24,6 +24,30 @@
           "value": "猜想比较两组三个 A 型第二类斯特林多项式的乘积，要求移位指标对应的乘积差逐项系数非负。"
         }
       },
+      "review": {
+        "boundary_cases": "The weak inequalities include the cases when the smallest and middle indices coincide or the middle and largest coincide. The products then coincide. Degree zero and coefficient index zero are both included.",
+        "correspondence": {
+          "conclusion": "Every coefficient of the first triple product minus the second is nonnegative. The defining sums, products, and subtraction give integer coefficients.",
+          "correspondence": "Natural numbers with the three order guards realize the positive integer index triples. Mathlib provides the finite prefix, complete homogeneous polynomial, and coefficient operations.",
+          "definitions": "Each input is the finite geometric sum through one less than its index. A Stirling polynomial is the complete homogeneous polynomial of degree equal to the difference of its indices evaluated on the prefix of length equal to its second index.",
+          "hypotheses": "The three indices are integers in weakly increasing order with the smallest at least one. The polynomial variable is an indeterminate.",
+          "reviewer": "site-review-NjZ0an6e9ev-Hvt8vKzpDy8GcnOAYJwLOzIZc-zsfFM",
+          "scope": "Gy states the type A second-kind assertion separately in Conjecture 5.2. The frozen manuscript and target cover its full range of indices and coefficients.",
+          "source_statement": "The first display of Conjecture 5.2 on printed page 15 gives the type A second-kind difference and requires all its coefficients to be natural numbers."
+        },
+        "dependencies": "The target imports Mathlib for finite sums, polynomial arithmetic and coefficients, and evaluation of multivariate complete homogeneous symmetric polynomials.",
+        "domains": "Admissible index triples are positive integers. The coefficient exponent ranges over natural numbers, and evaluation and subtraction occur in the polynomial ring over the integers.",
+        "evidence": {
+          "audit_sha256": "9a9dae84231e416e28079da2725a42aebbe2b1de6b9abe00f54b43ab885fe201",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b8504b8a0845152e637917e3c8eadd323beeef4630fdbf37e5cce8bc66bb094a"
+        },
+        "nonvacuity": "The triple with largest, middle, and smallest indices three, two, and one satisfies all guards. Its difference has coefficient two at degree one and coefficient one at degree two.",
+        "preparer": "site-publication-2cd2f0a2f627c0b6797673ff130dbce2bb238fa5",
+        "reviewer": "site-review-NjZ0an6e9ev-Hvt8vKzpDy8GcnOAYJwLOzIZc-zsfFM",
+        "source_sha256": "619ca72cbe284f031477c043a6aa561aa8b9e81a7d473f45f15102300b5ab02a",
+        "target_digest": "7748f96b2c51b90829aa345b171f6c49e13590caebe78053a69f93bbc1c8d17a"
+      },
       "source": {
         "authors": [
           "René Gy"
@@ -34,7 +58,7 @@
         "revision": "2cd2f0a2f627c0b6797673ff130dbce2bb238fa5",
         "sha256": "619ca72cbe284f031477c043a6aa561aa8b9e81a7d473f45f15102300b5ab02a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7748f96b2c51b90829aa345b171f6c49e13590caebe78053a69f93bbc1c8d17a"
     }
   }

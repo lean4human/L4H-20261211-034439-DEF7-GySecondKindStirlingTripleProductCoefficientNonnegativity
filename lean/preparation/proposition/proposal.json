@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every triple of integers $1\\le j\\le p\\le n$, define",
+      "id": "index-range",
+      "lean_fragment": "∀ n p j : ℕ, 1 ≤ j → j ≤ p → p ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here the complete homogeneous symmetric polynomial of degree $d\\ge0$ is given by\n\n$$\nh_d(y_1,\\ldots,y_k)=\n\\sum_{1\\le i_1\\le\\cdots\\le i_d\\le k}y_{i_1}\\cdots y_{i_d},\n\\qquad h_0(y_1,\\ldots,y_k)=1.\n$$",
+      "id": "homogeneous-definition",
+      "lean_fragment": "(MvPolynomial.hsymm (Fin k) (Polynomial ℤ) (m - k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n,p,j$ be integers with $1\\le j\\le p\\le n$, and let $q$ be an indeterminate. For $i\\ge1$ and $1\\le k\\le m$, use the type A second-kind $q$-Stirling numbers given by\n\n$$\nx_i(q)=\\sum_{r=0}^{i-1}q^r,\\qquad\nS_q(m,k)=h_{m-k}\\bigl(x_1(q),\\ldots,x_k(q)\\bigr).\n$$",
+      "id": "stirling-definition",
+      "lean_fragment": "  let qInteger : ℕ → Polynomial ℤ := fun k =>\n    Finset.sum (Finset.range k) (fun r => (Polynomial.X : Polynomial ℤ) ^ r)\n  let stirling : ℕ → ℕ → Polynomial ℤ := fun m k =>\n    MvPolynomial.eval\n      (fun i : Fin k => qInteger (i.val + 1))\n      (MvPolynomial.hsymm (Fin k) (Polynomial ℤ) (m - k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\nS_2^{n,p,j}(q)\n={}&S_q(p,j)S_q(n,p)S_q(n+1,j+1)\\\\\n&-S_q(p+1,j+1)S_q(n+1,p+1)S_q(n,j).\n\\end{aligned}\n$$",
+      "id": "signed-product-difference",
+      "lean_fragment": "        (stirling p j * stirling n p * stirling (n + 1) (j + 1) -\n          stirling (p + 1) (j + 1) * stirling (n + 1) (p + 1) * stirling n j) r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $S_2^{n,p,j}(q)\\in\\mathbb N[q]$. That is, for every nonnegative integer $r$, its coefficient of $q^r$ is a nonnegative integer.",
+      "id": "coefficient-nonnegativity",
+      "lean_fragment": "    ∀ r : ℕ,\n      0 ≤ Polynomial.coeff\n        (stirling p j * stirling n p * stirling (n + 1) (j + 1) -\n          stirling (p + 1) (j + 1) * stirling (n + 1) (p + 1) * stirling n j) r",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2cd2f0a2f627c0b6797673ff130dbce2bb238fa5",
+  "reading": {
+    "en": {
+      "contribution": "The target evaluates complete homogeneous symmetric polynomials on finite geometric sums to define the second-kind Stirling polynomials. It states Gy’s comparison at every coefficient for every admissible triple of indices.",
+      "credit": "René Gy posed this assertion as the first branch of Conjecture 5.2 in On Certain Products of Three Stirling Numbers, published in INTEGERS in 2026.",
+      "motivation": "Gy asks whether the second-kind Stirling triple-product inequality holds coefficient by coefficient in its type A polynomial version.",
+      "statement": "For every triple of integers $1\\le j\\le p\\le n$, define\n\n$$\n\\begin{aligned}\nS_2^{n,p,j}(q)\n={}&S_q(p,j)S_q(n,p)S_q(n+1,j+1)\\\\\n&-S_q(p+1,j+1)S_q(n+1,p+1)S_q(n,j).\n\\end{aligned}\n$$\n\nProve that $S_2^{n,p,j}(q)\\in\\mathbb N[q]$. That is, for every nonnegative integer $r$, its coefficient of $q^r$ is a nonnegative integer.",
+      "title": "Gy’s Conjecture 5.2 on nonnegative coefficients of a second-kind q-Stirling triple-product difference"
+    },
+    "zh": {
+      "contribution": "形式化将规定的有限几何和代入完全齐次对称多项式来定义第二类斯特林多项式，并陈述所有合格指标三元组在每一项系数上的比较。",
+      "credit": "René Gy 在 2026 年发表于 INTEGERS 的《On Certain Products of Three Stirling Numbers》中，将本题列为猜想 5.2 的第一条陈述。",
+      "motivation": "Gy 将第二类斯特林数的三重积比较推广到 A 型斯特林多项式，询问这项比较能否对每一项系数成立。",
+      "statement": "对每组满足 $1\\le j\\le p\\le n$ 的整数，定义\n\n$$\n\\begin{aligned}\nS_2^{n,p,j}(q)\n={}&S_q(p,j)S_q(n,p)S_q(n+1,j+1)\\\\\n&-S_q(p+1,j+1)S_q(n+1,p+1)S_q(n,j).\n\\end{aligned}\n$$\n\n证明 $S_2^{n,p,j}(q)\\in\\mathbb N[q]$，即对每个非负整数 $r$，该差式中 $q^r$ 的系数都是非负整数。",
+      "title": "Gy 猜想 5.2 中第二类 q-斯特林数三重积差的系数非负性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-034439-DEF7-GySecondKindStirlingTripleProductCoefficientNonnegativity",
+  "review_scope": {
+    "boundary_cases": "The weak inequalities include the cases when the smallest and middle indices coincide or the middle and largest coincide. The products then coincide. Degree zero and coefficient index zero are both included.",
+    "correspondence": {
+      "conclusion": "Every coefficient of the first triple product minus the second is nonnegative. The defining sums, products, and subtraction give integer coefficients.",
+      "correspondence": "Natural numbers with the three order guards realize the positive integer index triples. Mathlib provides the finite prefix, complete homogeneous polynomial, and coefficient operations.",
+      "definitions": "Each input is the finite geometric sum through one less than its index. A Stirling polynomial is the complete homogeneous polynomial of degree equal to the difference of its indices evaluated on the prefix of length equal to its second index.",
+      "hypotheses": "The three indices are integers in weakly increasing order with the smallest at least one. The polynomial variable is an indeterminate.",
+      "reviewer": "site-review-NjZ0an6e9ev-Hvt8vKzpDy8GcnOAYJwLOzIZc-zsfFM",
+      "scope": "Gy states the type A second-kind assertion separately in Conjecture 5.2. The frozen manuscript and target cover its full range of indices and coefficients.",
+      "source_statement": "The first display of Conjecture 5.2 on printed page 15 gives the type A second-kind difference and requires all its coefficients to be natural numbers."
+    },
+    "dependencies": "The target imports Mathlib for finite sums, polynomial arithmetic and coefficients, and evaluation of multivariate complete homogeneous symmetric polynomials.",
+    "domains": "Admissible index triples are positive integers. The coefficient exponent ranges over natural numbers, and evaluation and subtraction occur in the polynomial ring over the integers.",
+    "nonvacuity": "The triple with largest, middle, and smallest indices three, two, and one satisfies all guards. Its difference has coefficient two at degree one and coefficient one at degree two.",
+    "preparer": "site-publication-2cd2f0a2f627c0b6797673ff130dbce2bb238fa5",
+    "reviewer": "site-review-NjZ0an6e9ev-Hvt8vKzpDy8GcnOAYJwLOzIZc-zsfFM",
+    "source_sha256": "619ca72cbe284f031477c043a6aa561aa8b9e81a7d473f45f15102300b5ab02a",
+    "target_digest": "7748f96b2c51b90829aa345b171f6c49e13590caebe78053a69f93bbc1c8d17a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "René Gy"
+    ],
+    "locator": "Section 5, page 15, first displayed assertion of Conjecture 5.2 in On Certain Products of Three Stirling Numbers.",
+    "path": "README.md",
+    "prior_credit": "René Gy formulated the conjecture in INTEGERS, volume 26, article A108, published in 2026.",
+    "revision": "2cd2f0a2f627c0b6797673ff130dbce2bb238fa5",
+    "sha256": "619ca72cbe284f031477c043a6aa561aa8b9e81a7d473f45f15102300b5ab02a"
+  },
+  "source_digest": "619ca72cbe284f031477c043a6aa561aa8b9e81a7d473f45f15102300b5ab02a",
+  "sources": {
+    "README.md": {
+      "sha256": "619ca72cbe284f031477c043a6aa561aa8b9e81a7d473f45f15102300b5ab02a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let qInteger : ℕ → Polynomial ℤ := fun k =>\n    Finset.sum (Finset.range k) (fun r => (Polynomial.X : Polynomial ℤ) ^ r)\n  let stirling : ℕ → ℕ → Polynomial ℤ := fun m k =>\n    MvPolynomial.eval\n      (fun i : Fin k => qInteger (i.val + 1))\n      (MvPolynomial.hsymm (Fin k) (Polynomial ℤ) (m - k))\n  ∀ n p j : ℕ, 1 ≤ j → j ≤ p → p ≤ n →\n    ∀ r : ℕ,\n      0 ≤ Polynomial.coeff\n        (stirling p j * stirling n p * stirling (n + 1) (j + 1) -\n          stirling (p + 1) (j + 1) * stirling (n + 1) (p + 1) * stirling n j) r\n",
+    "state": "preparing",
+    "target_digest": "7748f96b2c51b90829aa345b171f6c49e13590caebe78053a69f93bbc1c8d17a"
+  },
+  "target_id": "proposition"
+}
